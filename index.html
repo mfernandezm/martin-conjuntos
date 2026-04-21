@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Teoría de Conjuntos - Lógica</title>
+  <link rel="manifest" href="manifest.json">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-layer">
+    <div class="bg-particles">
+      <div class="blob-blue"></div><div class="blob-pink"></div><div class="blob-green"></div>
+      <div class="orbit-ring ring-1"></div><div class="orbit-ring ring-2"></div>
+      <div class="planet planet-1"></div><div class="planet planet-2"></div><div class="planet planet-3"></div>
+      <div class="nebula" style="top:20%; left:30%; width:300px; height:300px; background:var(--accent-cyan);"></div>
+    </div>
+  </div>
+  <div class="modal-overlay" id="certModal">
+    <div class="certificate">
+      <div class="cert-icon">🚀🏅</div>
+      <h2>¡Nivel Supremo Desbloqueado!</h2>
+      <p>Certificamos oficialmente al héroe lógico</p>
+      <div class="cert-name">Juan Martín</div>
+      <p>Por dominar en su totalidad la <strong>Teoría de Conjuntos y Lógica</strong></p>
+      <p style="margin-top: 15px; color: var(--accent-cyan);">20/20 Desafíos Superados</p>
+      <div id="cert-health-bar" class="health-blocks" style="justify-content:center; margin:15px 0;"></div>
+      <p>Distinción de Salud: <strong id="cert-score" style="color:var(--accent-yellow); font-size:1.2em;">100</strong> / 100</p>
+      <p style="font-size: 0.9em; margin-top:5px;">Fallos reportados: <strong id="cert-mistakes" style="color:var(--accent-pink);">0</strong></p>
+      <p id="cert-date" style="font-size: 0.9em; margin-top:20px; opacity:0.6;"></p>
+      <button id="cert-retry-btn" class="cert-btn" style="background:var(--accent-blue); color:#fff; margin-top:20px; display:none;" onclick="resetGame()">Empezar de Nuevo</button>
+    </div>
+  </div>
+  <div class="modal-overlay" id="gameOverModal">
+    <div class="certificate danger">
+      <div class="cert-icon" style="font-size:4rem; margin-bottom:10px;">💀</div>
+      <h2 style="color:var(--accent-pink);">¡Salud Crítica!</h2>
+      <p>Has recibido demasiado daño y te has quedado sin energía estelar.</p>
+      <div id="gameover-health-bar" class="health-blocks" style="justify-content:center; margin:20px 0;"></div>
+      <p>La simulación ha fallado.</p>
+      <button class="cert-btn" style="background:var(--accent-pink); color:#fff;" onclick="resetGame()">Reiniciar Misión</button>
+    </div>
+  </div>
+  <button class="sidebar-toggle" onclick="toggleSidebar()">◀</button>
+  <button class="mobile-toggle" onclick="toggleSidebar()">☰</button>
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Lógica y Conjuntos</h2>
+        <div class="sub">Conjuntos PWA</div>
+      </div>
+      <div class="sidebar-level">Nivel 1: Conceptos</div>
+      <div class="sidebar-item" onclick="goToSection(0)">
+        <span class="section-num">1</span>
+        <span class="title">Definición Mágica</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(1)">
+        <span class="section-num">2</span>
+        <span class="title">Pertenece o No Pertenece</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(2)">
+        <span class="section-num">3</span>
+        <span class="title">Extensión y Comprensión</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(3)">
+        <span class="section-num">4</span>
+        <span class="title">Cardinalidad</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(4)">
+        <span class="section-num">5</span>
+        <span class="title">Elementos Repetidos</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-level">Nivel 2: Relaciones</div>
+      <div class="sidebar-item" onclick="goToSection(5)">
+        <span class="section-num">1</span>
+        <span class="title">Subconjuntos</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(6)">
+        <span class="section-num">2</span>
+        <span class="title">Conjunto Universal (U)</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(7)">
+        <span class="section-num">3</span>
+        <span class="title">Conjunto Vacío (Ø)</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(8)">
+        <span class="section-num">4</span>
+        <span class="title">Conjunto Unitario</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(9)">
+        <span class="section-num">5</span>
+        <span class="title">¿Conjuntos Iguales?</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-level">Nivel 3: Operaciones</div>
+      <div class="sidebar-item" onclick="goToSection(10)">
+        <span class="section-num">1</span>
+        <span class="title">Unión de Conjuntos (U)</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(11)">
+        <span class="section-num">2</span>
+        <span class="title">Intersección (∩)</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(12)">
+        <span class="section-num">3</span>
+        <span class="title">Diferencia (A - B)</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(13)">
+        <span class="section-num">4</span>
+        <span class="title">Complemento (A')</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(14)">
+        <span class="section-num">5</span>
+        <span class="title">Diferencia Simétrica (Δ)</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-level">Nivel 4: Diagramas Vann</div>
+      <div class="sidebar-item" onclick="goToSection(15)">
+        <span class="section-num">1</span>
+        <span class="title">Venn Básico</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(16)">
+        <span class="section-num">2</span>
+        <span class="title">Sombras y Secretos en Intersecciones</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(17)">
+        <span class="section-num">3</span>
+        <span class="title">Rompe Cocos: Lectura Visual #1</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(18)">
+        <span class="section-num">4</span>
+        <span class="title">Analizando Disjuntos</span>
+        <span class="status-icon"></span>
+      </div>
+      <div class="sidebar-item" onclick="goToSection(19)">
+        <span class="section-num">5</span>
+        <span class="title">Prueba Final Multiverso 3 Círculos</span>
+        <span class="status-icon"></span>
+      </div>
+    </aside>
+    <main class="main-content">
+      <div class="progress-container">
+        <div class="progress-header">
+          <span class="progress-text">0/20 módulos finalizados</span>
+        </div>
+        <div class="progress-dots"></div>
+      </div>
+      <div class="power-bar-container" id="power-bar">
+        <div class="heart-icon">♥</div>
+        <div class="health-blocks" id="health-blocks-container"></div>
+      </div>
+      <div class="container">
+        <header class="hero">
+          <h1>Teoría de Conjuntos & Lógica</h1>
+          <div class="subtitle">Domina los conjuntos, las operaciones lógicas, diagramas de Venn y uniones. Tú tienes el control.</div>
+          <div class="team-badge">Juan Martín - Maestro de la Lógica</div>
+        </header>
+        <div class="section" id="s1_1">
+          <div class="card">
+            <h2><span class="badge badge-blue">1_1</span> Definición Mágica</h2>
+            <h3>Grupos de cosas</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="50" r="40" fill="var(--accent-blue)" opacity="0.8"/><text x="50" y="65" font-size="30" text-anchor="middle" fill="#fff" font-family="sans-serif">∑</text></svg></div>
+            <p>Atento a este concepto universal:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">💡</span>
+              <span>Un conjunto es como una mochila mágica donde guardas elementos que tienen algo en común. Se les suele poner un nombre usando una letra mayúscula, como A = {Espada, Escudo}.</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q1_1">
+            <h3>🎯 Desafío Lógico 1_1</h3>
+            <p>Si quieres nombrar al conjunto de tus tres armas favoritas... ¿Cuál de estas es la forma matemáticamente elegante de escribirlo?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q1_1', this, 'a')" data-fb="Eso parece una suma de pociones.">
+                <span class="opt-letter">A</span>
+                armas = espada + arco + poción
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q1_1', this, 'b')" data-fb="¡Perfecto Martín! Usas mayúscula, corchetes y comas separatorias.">
+                <span class="opt-letter">B</span>
+                A = {Espada, Arco, Hacha}
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q1_1', this, 'c')" data-fb="Ni dos puntos ni puntos sirver para separar elementos.">
+                <span class="opt-letter">C</span>
+                A: {Espada. Arco. Hacha}
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s1_1">
+            <button class="next-btn" onclick="goToSection(1)">Próxima Misión: Pertenece o No Pertenece →</button>
+          </div>
+        </div>
+        <div class="section" id="s1_2">
+          <div class="card">
+            <h2><span class="badge badge-blue">1_2</span> Pertenece o No Pertenece</h2>
+            <h3>El símbolo alienígena</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="50" r="40" fill="var(--accent-blue)" opacity="0.8"/><text x="50" y="65" font-size="30" text-anchor="middle" fill="#fff" font-family="sans-serif">∑</text></svg></div>
+            <p>Atento a este concepto universal:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">💡</span>
+              <span>El símbolo ∈ (que se lee 'pertenece a') funciona como una tarjeta VIP. Si digo 'Manzana ∈ Frutas', digo que la manzana tiene permiso para entrar al club de las frutas. Si está tachado (∉), tiene prohibido el paso.</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q1_2">
+            <h3>🎯 Desafío Lógico 1_2</h3>
+            <p>Si A = {2, 4, 6, 8}. ¿Cuál de estas afirmaciones cósmicas es absolutamente CIERTA?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q1_2', this, 'a')" data-fb="¡Falso! El 5 no aparece por ningún lado.">
+                <span class="opt-letter">A</span>
+                5 ∈ A
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q1_2', this, 'b')" data-fb="Ahí dice que NO pertenece, pero el 4 sí está vivo dentro de A.">
+                <span class="opt-letter">B</span>
+                4 ∉ A
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q1_2', this, 'c')" data-fb="¡Claro! El 6 está sentado plácidamente dentro del conjunto A.">
+                <span class="opt-letter">C</span>
+                6 ∈ A
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s1_2">
+            <button class="next-btn" onclick="goToSection(2)">Próxima Misión: Extensión y Comprensión →</button>
+          </div>
+        </div>
+        <div class="section" id="s1_3">
+          <div class="card">
+            <h2><span class="badge badge-blue">1_3</span> Extensión y Comprensión</h2>
+            <h3>Dos formas de hablar</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="50" r="40" fill="var(--accent-blue)" opacity="0.8"/><text x="50" y="65" font-size="30" text-anchor="middle" fill="#fff" font-family="sans-serif">∑</text></svg></div>
+            <p>Atento a este concepto universal:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">💡</span>
+              <span>Por EXTENSIÓN es nombrar todo uno por uno: A = {a, e, i, o, u}. Por COMPRENSIÓN es dar la regla secreta que los define: A = {x / x es una vocal}.</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q1_3">
+            <h3>🎯 Desafío Lógico 1_3</h3>
+            <p>Si un conjunto B está escrito por comprensión como: B = {x / x es un día del fin de semana}. ¿Cómo se leería ese mismo conjunto por extensión?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q1_3', this, 'a')" data-fb="¡Bien! Detallaste la lista exacta de esos elementos descritos en la regla.">
+                <span class="opt-letter">A</span>
+                B = {Sábado, Domingo}
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q1_3', this, 'b')" data-fb="El lunes no es fin de semana bro.">
+                <span class="opt-letter">B</span>
+                B = {Lunes, Domingo}
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q1_3', this, 'c')" data-fb="Eso no tiene sentido lógico.">
+                <span class="opt-letter">C</span>
+                B = {x / x es un Sábado}
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s1_3">
+            <button class="next-btn" onclick="goToSection(3)">Próxima Misión: Cardinalidad →</button>
+          </div>
+        </div>
+        <div class="section" id="s1_4">
+          <div class="card">
+            <h2><span class="badge badge-blue">1_4</span> Cardinalidad</h2>
+            <h3>Contando el botín</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="50" r="40" fill="var(--accent-blue)" opacity="0.8"/><text x="50" y="65" font-size="30" text-anchor="middle" fill="#fff" font-family="sans-serif">∑</text></svg></div>
+            <p>Atento a este concepto universal:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">💡</span>
+              <span>La cardinalidad es una palabra rebuscada que significa 'cuántos elementos hay dentro de la caja'. Se escribe n(A). Si A = {rojo, verde, azul}, entonces la cardinalidad n(A) = 3.</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q1_4">
+            <h3>🎯 Desafío Lógico 1_4</h3>
+            <p>Si el conjunto M = {2, 4, 6, 8, 10, 12, 14}, ¿cuál sería el valor exacto de su cardinalidad n(M)?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q1_4', this, 'a')" data-fb="14 es el último número, no la cantidad entera.">
+                <span class="opt-letter">A</span>
+                14
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q1_4', this, 'b')" data-fb="Cuenta otra vez, te comiste uno.">
+                <span class="opt-letter">B</span>
+                6
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q1_4', this, 'c')" data-fb="¡Asombroso! Contaste los 7 elementos dentro, n(M) es 7.">
+                <span class="opt-letter">C</span>
+                7
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s1_4">
+            <button class="next-btn" onclick="goToSection(4)">Próxima Misión: Elementos Repetidos →</button>
+          </div>
+        </div>
+        <div class="section" id="s1_5">
+          <div class="card">
+            <h2><span class="badge badge-blue">1_5</span> Elementos Repetidos</h2>
+            <h3>Los clones no cuentan</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="50" r="40" fill="var(--accent-blue)" opacity="0.8"/><text x="50" y="65" font-size="30" text-anchor="middle" fill="#fff" font-family="sans-serif">∑</text></svg></div>
+            <p>Atento a este concepto universal:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">💡</span>
+              <span>En la teoría de conjuntos existe una regla dorada: si metes dos elementos idénticos, solo cuentan como uno a la hora de hacer la lista oficial o calcular la cardinalidad.</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q1_5">
+            <h3>🎯 Desafío Lógico 1_5</h3>
+            <p>Si el profesor te dice que M = {a, a, b, c, c}, ¿de cuántos elementos reales estamos hablando (cuál es la cardinalidad real n(M))?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q1_5', this, 'a')" data-fb="Te dejaste llevar por los clones.">
+                <span class="opt-letter">A</span>
+                5
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q1_5', this, 'b')" data-fb="¡Correctísimo! Solo tienes 'a', 'b' y 'c'. Son 3 verdaderos elementos.">
+                <span class="opt-letter">B</span>
+                3
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q1_5', this, 'c')" data-fb="Hay más de dos tipos ahí.">
+                <span class="opt-letter">C</span>
+                2
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s1_5">
+            <button class="next-btn" onclick="goToSection(5)">Próxima Misión: Subconjuntos →</button>
+          </div>
+        </div>
+        <div class="section" id="s2_1">
+          <div class="card">
+            <h2><span class="badge badge-blue">2_1</span> Subconjuntos</h2>
+            <h3>Cajas dentro de cajas</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="50" r="40" fill="var(--accent-green)" opacity="0.8"/><text x="50" y="65" font-size="30" text-anchor="middle" fill="#fff" font-family="sans-serif">∑</text></svg></div>
+            <p>Atento a este concepto universal:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">💡</span>
+              <span>El símbolo ⊂ significa 'es subconjunto de'. Es cuando TODOS los elementos del pequeño grupo también están dentro del gran grupo mayor. Si B está todo adentro de A, decimos B ⊂ A.</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q2_1">
+            <h3>🎯 Desafío Lógico 2_1</h3>
+            <p>Si A = {1, 2, 3, 4, 5} y B = {2, 4}. ¿Se atrevería alguien a asegurar matemáticamente que B ⊂ A?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q2_1', this, 'a')" data-fb="Para ser subconjunto no necesita tener todo lo que A tiene.">
+                <span class="opt-letter">A</span>
+                No, porque a B le faltan números
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q2_1', this, 'b')" data-fb="¡Claro! Todos los piratas de B están también a bordo de A.">
+                <span class="opt-letter">B</span>
+                Sí, porque todos los elementos de B están adentro de A
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q2_1', this, 'c')" data-fb="Eso no es una regla universal, cualquiera vale.">
+                <span class="opt-letter">C</span>
+                Solo los números pares son subconjuntos
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s2_1">
+            <button class="next-btn" onclick="goToSection(6)">Próxima Misión: Conjunto Universal (U) →</button>
+          </div>
+        </div>
+        <div class="section" id="s2_2">
+          <div class="card">
+            <h2><span class="badge badge-blue">2_2</span> Conjunto Universal (U)</h2>
+            <h3>El multiverso entero</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="50" r="40" fill="var(--accent-green)" opacity="0.8"/><text x="50" y="65" font-size="30" text-anchor="middle" fill="#fff" font-family="sans-serif">∑</text></svg></div>
+            <p>Atento a este concepto universal:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">💡</span>
+              <span>A veces necesitas establecer de qué estás hablando en general. El Conjunto Universal (U) es la gran caja maestra que contiene literalmente a todos los elementos del problema actual que estás resolviendo.</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q2_2">
+            <h3>🎯 Desafío Lógico 2_2</h3>
+            <p>Si en un problema los subconjuntos son felinos, caninos y aves... ¿Cuál sería el mejor Conjunto Universal (U) descriptivo?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q2_2', this, 'a')" data-fb="Las aves no son mamíferos, el universo quedaría corto.">
+                <span class="opt-letter">A</span>
+                U = {Todos los Mamíferos}
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q2_2', this, 'b')" data-fb="¡Brillante! Todos los animales cubren sin problemas a los 3 grupos.">
+                <span class="opt-letter">B</span>
+                U = {Todos los Animales}
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q2_2', this, 'c')" data-fb="¡Las aves te la liaron! Ellas tienen 2 patas.">
+                <span class="opt-letter">C</span>
+                U = {Todos los Seres de 4 patas}
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s2_2">
+            <button class="next-btn" onclick="goToSection(7)">Próxima Misión: Conjunto Vacío (Ø) →</button>
+          </div>
+        </div>
+        <div class="section" id="s2_3">
+          <div class="card">
+            <h2><span class="badge badge-blue">2_3</span> Conjunto Vacío (Ø)</h2>
+            <h3>El gran agujero negro</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="50" r="40" fill="var(--accent-green)" opacity="0.8"/><text x="50" y="65" font-size="30" text-anchor="middle" fill="#fff" font-family="sans-serif">∑</text></svg></div>
+            <p>Atento a este concepto universal:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">💡</span>
+              <span>Existe un tipo de conjunto súper extraño y único. Se llama el Conjunto Vacío, no tiene a nadie dentro, su cardinalidad es 0, y teóricamente es subconjunto de TODO en el universo.</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q2_3">
+            <h3>🎯 Desafío Lógico 2_3</h3>
+            <p>¿Cuál de estas espeluznantes opciones representa mejor un verdadero Conjunto Vacío por comprensión?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q2_3', this, 'a')" data-fb="Fallo técnico: Eso es un conjunto unitario que tiene el número cero adentro.">
+                <span class="opt-letter">A</span>
+                A = { 0 }
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q2_3', this, 'b')" data-fb="¡Por supuesto! Como no existen, el conjunto queda absolutamente vacío.">
+                <span class="opt-letter">B</span>
+                A = { x / x es un dinosaurio vivo caminando por tu casa }
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q2_3', this, 'c')" data-fb="Aunque están lejos, son millones de objetos reales.">
+                <span class="opt-letter">C</span>
+                A = {x / x es una estrella del cielo}
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s2_3">
+            <button class="next-btn" onclick="goToSection(8)">Próxima Misión: Conjunto Unitario →</button>
+          </div>
+        </div>
+        <div class="section" id="s2_4">
+          <div class="card">
+            <h2><span class="badge badge-blue">2_4</span> Conjunto Unitario</h2>
+            <h3>El lobo solitario</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="50" r="40" fill="var(--accent-green)" opacity="0.8"/><text x="50" y="65" font-size="30" text-anchor="middle" fill="#fff" font-family="sans-serif">∑</text></svg></div>
+            <p>Atento a este concepto universal:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">💡</span>
+              <span>Como su mismo nombre lo insinúa a gritos, su cardinalidad es un triste y solitario número 1. Solamente tienen un único residente dentro de su bloque.</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q2_4">
+            <h3>🎯 Desafío Lógico 2_4</h3>
+            <p>Escoge el conjunto unitario escondido en las respuestas:</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q2_4', this, 'a')" data-fb="¡Lo tienes Crack! Sólo hay una palabra dentro esperando el amor.">
+                <span class="opt-letter">A</span>
+                C = { Solterón }
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q2_4', this, 'b')" data-fb="Ese conjunto está más vacío que mi cuenta, daría vacío C = Ø.">
+                <span class="opt-letter">B</span>
+                C = {x / x es mes que empieza por Z}
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q2_4', this, 'c')" data-fb="Ese tiene la cardinalidad maravillosa de 2.">
+                <span class="opt-letter">C</span>
+                C = { a, e }
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s2_4">
+            <button class="next-btn" onclick="goToSection(9)">Próxima Misión: ¿Conjuntos Iguales? →</button>
+          </div>
+        </div>
+        <div class="section" id="s2_5">
+          <div class="card">
+            <h2><span class="badge badge-blue">2_5</span> ¿Conjuntos Iguales?</h2>
+            <h3>Buscando al impostor</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="50" r="40" fill="var(--accent-green)" opacity="0.8"/><text x="50" y="65" font-size="30" text-anchor="middle" fill="#fff" font-family="sans-serif">∑</text></svg></div>
+            <p>Atento a este concepto universal:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">💡</span>
+              <span>Dos conjuntos X y Y se consideran idénticos (X = Y) ¡Única y exclusivamente si tienen los MISMOS elementos, sin importar para nada en absoluto si están desordenados!</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q2_5">
+            <h3>🎯 Desafío Lógico 2_5</h3>
+            <p>El conjunto M = {2, 7, 9} y el N = {9, 2, 7}. El profesor dice que son diferentes. M ≢ N</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q2_5', this, 'a')" data-fb="Te la colaron bro, ¡el orden no altera a los conjuntos!">
+                <span class="opt-letter">A</span>
+                El profe tiene razón, el orden importa mucho.
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q2_5', this, 'b')" data-fb="¡Punto para JP! Tienen exactamente la misma pandilla, son P-E-R-F-E-C-T-A-M-E-N-T-E iguales.">
+                <span class="opt-letter">B</span>
+                El profe se equivocó mal, tienen lo mismo así que son iguales M = N.
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q2_5', this, 'c')" data-fb="Buena broma, pero falso.">
+                <span class="opt-letter">C</span>
+                Son los padres.
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s2_5">
+            <button class="next-btn" onclick="goToSection(10)">Próxima Misión: Unión de Conjuntos (U) →</button>
+          </div>
+        </div>
+        <div class="section" id="s3_1">
+          <div class="card">
+            <h2><span class="badge badge-blue">3_1</span> Unión de Conjuntos (U)</h2>
+            <h3>Todos contra todos</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="50" r="40" fill="var(--accent-purple)" opacity="0.8"/><text x="50" y="65" font-size="30" text-anchor="middle" fill="#fff" font-family="sans-serif">∑</text></svg></div>
+            <p>Atento a este concepto universal:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">💡</span>
+              <span>La 'Unión' (A ∪ B) es la mezcla perfecta de los clanes. Juntas absolutamente todo lo que hay en A y todo lo que hay en B en una gran fiesta, recordando NO contar doble a los invitados repetidos.</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q3_1">
+            <h3>🎯 Desafío Lógico 3_1</h3>
+            <p>Si A = {1, 2, 3} y B = {3, 4, 5}. ¿Qué te tira al final A ∪ B?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q3_1', this, 'a')" data-fb="¡Recuerda que no se pueden dejar vivos a los clones, te falta fusionar el 3!">
+                <span class="opt-letter">A</span>
+                A ∪ B = {1, 2, 3, 3, 4, 5}
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q3_1', this, 'b')" data-fb="Eso que descubriste es otra operación, ¡es la intersección!">
+                <span class="opt-letter">B</span>
+                A ∪ B = {3}
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q3_1', this, 'c')" data-fb="¡Espectacular! Juntaste todos los números como un profesional de un solo toque y mataste al clon del 3.">
+                <span class="opt-letter">C</span>
+                A ∪ B = {1, 2, 3, 4, 5}
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s3_1">
+            <button class="next-btn" onclick="goToSection(11)">Próxima Misión: Intersección (∩) →</button>
+          </div>
+        </div>
+        <div class="section" id="s3_2">
+          <div class="card">
+            <h2><span class="badge badge-blue">3_2</span> Intersección (∩)</h2>
+            <h3>Territorios compartidos</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="50" r="40" fill="var(--accent-purple)" opacity="0.8"/><text x="50" y="65" font-size="30" text-anchor="middle" fill="#fff" font-family="sans-serif">∑</text></svg></div>
+            <p>Atento a este concepto universal:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">💡</span>
+              <span>La 'Intersección' (A ∩ B) te obliga a buscar algo súper importante: lo que comparten en SECRETO. Solo los elementos que están al MISMO tiempo en ambos conjuntos sobreviven, formando su cruce.</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q3_2">
+            <h3>🎯 Desafío Lógico 3_2</h3>
+            <p>Si los gamers A juegan {Minecraft, Roblox, Fortnite} y gamers B juegan {Valorant, Roblox, LOL}, ¿quién sobrevive en A ∩ B?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q3_2', this, 'a')" data-fb="Solo lo juega uno de los dos equipos.">
+                <span class="opt-letter">A</span>
+                Valorant
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q3_2', this, 'b')" data-fb="¡Asombroso! Roblox es el puente en común de ambos bandos, creando la intersección ∩.">
+                <span class="opt-letter">B</span>
+                Roblox
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q3_2', this, 'c')" data-fb="Ellos solo están en los extremos, son exclusivos de la banda.">
+                <span class="opt-letter">C</span>
+                Fortnite y Valorant
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s3_2">
+            <button class="next-btn" onclick="goToSection(12)">Próxima Misión: Diferencia (A - B) →</button>
+          </div>
+        </div>
+        <div class="section" id="s3_3">
+          <div class="card">
+            <h2><span class="badge badge-blue">3_3</span> Diferencia (A - B)</h2>
+            <h3>Pura exclusividad</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="50" r="40" fill="var(--accent-purple)" opacity="0.8"/><text x="50" y="65" font-size="30" text-anchor="middle" fill="#fff" font-family="sans-serif">∑</text></svg></div>
+            <p>Atento a este concepto universal:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">💡</span>
+              <span>La resta de conjuntos no es matar al menor. A - B significa simple y llanamente: 'Dame todo lo que tiene A de forma pura, e ignora cualquier rastro contaminado de que B también lo tenga.'</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q3_3">
+            <h3>🎯 Desafío Lógico 3_3</h3>
+            <p>Con A = {2, 4, 6} y B = {4, 6, 8, 10}. Si un mago te pide (A - B)... ¿Qué elementos Puros y Mágicos logras traer de la caja A?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q3_3', this, 'a')" data-fb="Mezclaste cosas que estaban solo en B. Debías proteger a A.">
+                <span class="opt-letter">A</span>
+                {2, 8, 10}
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q3_3', this, 'b')" data-fb="¡Eres grande, Juan Martín! El 4 y el 6 están infectados por estar en B. Solo te queda la exclusividad pura del {2}.">
+                <span class="opt-letter">B</span>
+                {2}
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q3_3', this, 'c')" data-fb="Esos números ni siquiera tocan a A (y la resta era a favor de A).">
+                <span class="opt-letter">C</span>
+                {8, 10}
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s3_3">
+            <button class="next-btn" onclick="goToSection(13)">Próxima Misión: Complemento (A') →</button>
+          </div>
+        </div>
+        <div class="section" id="s3_4">
+          <div class="card">
+            <h2><span class="badge badge-blue">3_4</span> Complemento (A')</h2>
+            <h3>Lo que sobra en el infinito...</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="50" r="40" fill="var(--accent-purple)" opacity="0.8"/><text x="50" y="65" font-size="30" text-anchor="middle" fill="#fff" font-family="sans-serif">∑</text></svg></div>
+            <p>Atento a este concepto universal:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">💡</span>
+              <span>El Complememto de A (A') o Ac, te hace volteariar la mira sobre A y preguntar en todo el Multiverso/Universo U: '¿Qué Diablos le hace falta a mi conjunto para convertirse en el Universo?'</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q3_4">
+            <h3>🎯 Desafío Lógico 3_4</h3>
+            <p>Si el Universo U = {1, 2, 3, 4, 5, 6} y tú solo tienes A = {1, 3, 5}... ¿Qué serian los compitas que conforman tu complemento A'?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q3_4', this, 'a')" data-fb="Ese es él mismo, no lo que le falta.">
+                <span class="opt-letter">A</span>
+                A' = {1, 3, 5}
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q3_4', this, 'b')" data-fb="¡Ahí es! Todos los números pares que dejaron por fuera son los que completan el universo completo faltante.">
+                <span class="opt-letter">B</span>
+                A' = {2, 4, 6}
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q3_4', this, 'c')" data-fb="Esos ni locos están en el Universo actual U, no se los puedes robar al U.">
+                <span class="opt-letter">C</span>
+                A' = {0, 7, 8}
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s3_4">
+            <button class="next-btn" onclick="goToSection(14)">Próxima Misión: Diferencia Simétrica (Δ) →</button>
+          </div>
+        </div>
+        <div class="section" id="s3_5">
+          <div class="card">
+            <h2><span class="badge badge-blue">3_5</span> Diferencia Simétrica (Δ)</h2>
+            <h3>Club Exclusivo Vip Only</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><circle cx="50" cy="50" r="40" fill="var(--accent-purple)" opacity="0.8"/><text x="50" y="65" font-size="30" text-anchor="middle" fill="#fff" font-family="sans-serif">∑</text></svg></div>
+            <p>Atento a este concepto universal:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">💡</span>
+              <span>Si la operación fuera A Δ B, ¡se destruye a los compartidos centrales! Significa todo lo exclusivo de A más todo lo exclusivo de B, purificando y echando de la fiesta la intersección por completo.</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q3_5">
+            <h3>🎯 Desafío Lógico 3_5</h3>
+            <p>Si A = {X, Y} y B = {Y, Z}. Calculando A Δ B. Eliminando la letra invasora común, ¿cómo te resulta Δ?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q3_5', this, 'a')" data-fb="¡Uy, ese sería el intercepto, A ∩ B!">
+                <span class="opt-letter">A</span>
+                A Δ B = {Y}
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q3_5', this, 'b')" data-fb="¡Ouch, esa es simplemente la Unión A ∪ B!">
+                <span class="opt-letter">B</span>
+                A Δ B = {X, Y, Z}
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q3_5', this, 'c')" data-fb="¡Eres Imparable Martín! Le reventaste la 'Y' común a los dos, sacando lo puro y bello de los extremos: {X, Z}.">
+                <span class="opt-letter">C</span>
+                A Δ B = {X, Z}
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s3_5">
+            <button class="next-btn" onclick="goToSection(15)">Próxima Misión: Venn Básico →</button>
+          </div>
+        </div>
+        <div class="section" id="s4_1">
+          <div class="card">
+            <h2><span class="badge badge-blue">4_1</span> Venn Básico</h2>
+            <h3>Dibujando el misterio</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><polygon points="50,20 80,35 50,50 20,35" fill="var(--accent-purple)" opacity="0.6"/><polygon points="20,35 50,50 50,85 20,70" fill="var(--accent-purple)" opacity="0.8"/><polygon points="80,35 50,50 50,85 80,70" fill="var(--accent-purple)" opacity="0.9"/></svg></div>
+            <p>Atento a este concepto universal:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">💡</span>
+              <span>Los diagramas de Venn son unas herramientas gloriosas para graficar los círculos mágicos. Cada círculo es un conjunto, la cajita que los encierra completa es la muralla del Conjunto Universal, y donde se chocan... es drama.</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q4_1">
+            <h3>🎯 Desafío Lógico 4_1</h3>
+            <p>Cuando enciendo el microscopio sobre un Diagrama de Venn de dos conjuntos (A y B) y veo toda el área sombreada interior de ambos, coloreado como una luna gigante conectada, ¿estoy observando una... ?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q4_1', this, 'a')" data-fb="Eso sería solo la hoja pequeña de en medio sombreada.">
+                <span class="opt-letter">A</span>
+                Intersección A ∩ B
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q4_1', this, 'b')" data-fb="Eso sería una luna sombreada mordida solo por un lado del universo.">
+                <span class="opt-letter">B</span>
+                Diferencia A - B
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q4_1', this, 'c')" data-fb="¡Exacto! Tienes marcado maravillosamente a TODO el terreno.">
+                <span class="opt-letter">C</span>
+                Gran Unión A ∪ B
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s4_1">
+            <button class="next-btn" onclick="goToSection(16)">Próxima Misión: Sombras y Secretos en Intersecciones →</button>
+          </div>
+        </div>
+        <div class="section" id="s4_2">
+          <div class="card">
+            <h2><span class="badge badge-blue">4_2</span> Sombras y Secretos en Intersecciones</h2>
+            <h3>Zonas ciegas</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><polygon points="50,20 80,35 50,50 20,35" fill="var(--accent-purple)" opacity="0.6"/><polygon points="20,35 50,50 50,85 20,70" fill="var(--accent-purple)" opacity="0.8"/><polygon points="80,35 50,50 50,85 80,70" fill="var(--accent-purple)" opacity="0.9"/></svg></div>
+            <p>Atento a este concepto universal:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">💡</span>
+              <span>La porción chiquita central donde el círculo A y el B se atraviesan formando un ojo de gato vertical se llama área de Intersección. Está formada por los mutantes que viven en ambos planetas a la vez.</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q4_2">
+            <h3>🎯 Desafío Lógico 4_2</h3>
+            <p>Dentro de un diagrama de Venn de Mascotas: 20 tienen Pez, 30 Perro y sabemos que 5 valientes crían a ambos. ¿Qué zona física en el diagrama debe tener escrito un '5'?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q4_2', this, 'a')" data-fb="Esos serían los que SOLO crían Peces de forma asilada.">
+                <span class="opt-letter">A</span>
+                Solo el campo exclusivo Círculo A (izquierda)
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q4_2', this, 'b')" data-fb="¡Claro maestro! El área media pertenece mágicamente a las dos partes.">
+                <span class="opt-letter">B</span>
+                El parche u ojo central que cruza A y B simultáneamente
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q4_2', this, 'c')" data-fb="Eso sería la gente desgraciada en la sombra que... pobrecitos... ¡NO tienen a ninguno!">
+                <span class="opt-letter">C</span>
+                Arriba escondido en el Universo general fuera de A y B
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s4_2">
+            <button class="next-btn" onclick="goToSection(17)">Próxima Misión: Rompe Cocos: Lectura Visual #1 →</button>
+          </div>
+        </div>
+        <div class="section" id="s4_3">
+          <div class="card">
+            <h2><span class="badge badge-blue">4_3</span> Rompe Cocos: Lectura Visual #1</h2>
+            <h3>La trampa de Venn</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><polygon points="50,20 80,35 50,50 20,35" fill="var(--accent-purple)" opacity="0.6"/><polygon points="20,35 50,50 50,85 20,70" fill="var(--accent-purple)" opacity="0.8"/><polygon points="80,35 50,50 50,85 80,70" fill="var(--accent-purple)" opacity="0.9"/></svg></div>
+            <p>Atento a este concepto universal:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">💡</span>
+              <span>¡Trampa Mortal! Ojo, cuando un problema cuenta: '30 personas crían Perro' significa todo tu gran Círculo P en total. Los '10 que tienen ambos' YA están contabilizados ahí y debes extraerlos a mano para saber los puros (20).</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q4_3">
+            <h3>🎯 Desafío Lógico 4_3</h3>
+            <p>Si en un aula hay 40 alumnos en el equipo A, y 15 en ambos (A y B)... ¿Cuántos son los que SOLO juegan estrictamente y apasionadamente en nuestro círculo puro A sin B?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q4_3', this, 'a')" data-fb="¡Estás alucinando con tantas personas, viejo! Solo sumaste absurdamente todo lo que se dejó ver.">
+                <span class="opt-letter">A</span>
+                55 personas
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q4_3', this, 'b')" data-fb="Eso es todo el círculo A gigante. Ahí adentro vienen robados los que aman a B también.">
+                <span class="opt-letter">B</span>
+                40 personas
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q4_3', this, 'c')" data-fb="¡Exactitud cósmica Martín! 40 - 15 = 25 Puros y leales al equipo A.">
+                <span class="opt-letter">C</span>
+                25 personas
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s4_3">
+            <button class="next-btn" onclick="goToSection(18)">Próxima Misión: Analizando Disjuntos →</button>
+          </div>
+        </div>
+        <div class="section" id="s4_4">
+          <div class="card">
+            <h2><span class="badge badge-blue">4_4</span> Analizando Disjuntos</h2>
+            <h3>El distanciamiento social</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><polygon points="50,20 80,35 50,50 20,35" fill="var(--accent-purple)" opacity="0.6"/><polygon points="20,35 50,50 50,85 20,70" fill="var(--accent-purple)" opacity="0.8"/><polygon points="80,35 50,50 50,85 80,70" fill="var(--accent-purple)" opacity="0.9"/></svg></div>
+            <p>Atento a este concepto universal:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">💡</span>
+              <span>¡No todo cruza en este plano vital de la teoría matemática de diagramas! Dos conjuntos a veces se odian y simplemente flotan en la cajita Universal sin tocarse jamás nunca jamás. Se les llama 'Disjuntos'.</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q4_4">
+            <h3>🎯 Desafío Lógico 4_4</h3>
+            <p>En el caso de Conjuntos Disjuntos totalmente separados en tu hoja... ¿Podemos decir entonces que su Intersección mágica A ∩ B sería qué valor total?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q4_4', this, 'a')" data-fb="No comparten absolutamente nada mi loco bro.">
+                <span class="opt-letter">A</span>
+                Infinitos
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q4_4', this, 'b')" data-fb="¡Diste en la tecla maestra del piano! El club de cruces queda lamentablemente en Vacío Absoluto.">
+                <span class="opt-letter">B</span>
+                Vacía Ø
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q4_4', this, 'c')" data-fb="Te fuiste directo por una loca Unión A ∪ B.">
+                <span class="opt-letter">C</span>
+                Suma del conjunto A + B
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s4_4">
+            <button class="next-btn" onclick="goToSection(19)">Próxima Misión: Prueba Final Multiverso 3 Círculos →</button>
+          </div>
+        </div>
+        <div class="section" id="s4_5">
+          <div class="card">
+            <h2><span class="badge badge-blue">4_5</span> Prueba Final Multiverso 3 Círculos</h2>
+            <h3>El escudo triangular</h3>
+            <div class="svg-illustration"><svg viewBox="0 0 100 100" width="100" height="100"><polygon points="50,20 80,35 50,50 20,35" fill="var(--accent-purple)" opacity="0.6"/><polygon points="20,35 50,50 50,85 20,70" fill="var(--accent-purple)" opacity="0.8"/><polygon points="80,35 50,50 50,85 80,70" fill="var(--accent-purple)" opacity="0.9"/></svg></div>
+            <p>Atento a este concepto universal:</p>
+            <div class="tip tip-info">
+              <span class="tip-icon">💡</span>
+              <span>En modo Ultra Hardcore a veces aparecen esquemas Venn de 3 conjuntos masivos que se atacan como un Escudo de Trifuerza intercruzada compartiendo lados. El mero y diminuto parchecillo triangular justo en el núcleo finalísimo del diagrama de Venn significa una cosa...</span>
+            </div>
+          </div>
+          <div class="quiz-box" id="q4_5">
+            <h3>🎯 Desafío Lógico 4_5</h3>
+            <p>Si logramos leer un valeroso número atrapado en el súper ojo nuclear de 3 cruces, ¿qué clase de información privilegiada estaríamos viendo?</p>
+            <div class="quiz-options">
+              <div class="quiz-option" onclick="checkQuiz('q4_5', this, 'a')" data-fb="Esa pobrecilla gente vaga marginada fuera de la trifuerza.">
+                <span class="opt-letter">A</span>
+                Los elementos locos que están misteriosamente en NINGÚN equipo
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q4_5', this, 'b')" data-fb="¡Victoria Total Juan Martín Nivel Diamante! Es el Tri-Cruce Cósmico y Perfecto. Todo en Uno.">
+                <span class="opt-letter">B</span>
+                Los que valientemente pertenecen a los 3 bandos MÁGICAMENTE e intersectan T-O-D-O. A ∩ B ∩ C
+              </div>
+              <div class="quiz-option" onclick="checkQuiz('q4_5', this, 'c')" data-fb="Pudiste haber marcado lo obvio, pero se pedía término matemático.">
+                <span class="opt-letter">C</span>
+                Los que ganan siempre
+              </div>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+          <div class="next-btn-container" id="next-container-s4_5">
+            <button class="next-btn" onclick="showCertificate()">¡Reclamar Recompensa! 🎁</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/sw.js")
+          .then(registration => console.log("SW registrado: ", registration.scope))
+          .catch(err => console.log("SW error registro: ", err));
+      });
+    }
+  </script>
+</body>
+</html>
